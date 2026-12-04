@@ -27,7 +27,7 @@ Em um PowerShell **como Administrador**, cole a linha abaixo. Ela baixa o one-li
 o SHA-256 dos bytes UTF-8 do texto e so executa se o hash bater:
 
 ```powershell
-[Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor 3072;$u='https://raw.githubusercontent.com/mbeccara/UpdateLauncher-dist/v3.7.17/UpdateLauncher-oneliner.ps1';$h='1b694c1b7d503efbc958c0f930ca0e9ab78099f3c86416d3f8f9e8018a20a04d';$w=New-Object Net.WebClient;$w.Encoding=[Text.Encoding]::UTF8;$t=$w.DownloadString($u);$c=-join([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($t))|%{$_.ToString('x2')});if($c -ne $h){throw "SHA-256 nao confere: $c"};iex $t
+[Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor 3072;$u='https://raw.githubusercontent.com/mbeccara/UpdateLauncher-dist/v3.7.18/UpdateLauncher-oneliner.ps1';$h='ff2a8bf94e1633362471002d5efa43f5cfc87963eb066899098f351d8e902995';$w=New-Object Net.WebClient;$w.Encoding=[Text.Encoding]::UTF8;$t=$w.DownloadString($u);$c=-join([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($t))|%{$_.ToString('x2')});if($c -ne $h){throw "SHA-256 nao confere: $c"};iex $t
 ```
 
 Se o arquivo mudar, o hash muda e o comando aborta sem executar nada. A cada nova versao,
